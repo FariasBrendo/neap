@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão</title>
+<meta name="description" content="Núcleo de Estudos em Ambiência e Pecuária de Precisão. Conheça o grupo e use o laboratório online de construções rurais e ambiência.">
+<link rel="icon" href="img/neap-sem-texto-fundo-escuro.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="barra">
+ <a class="marca" href="#inicio" aria-label="NEAP, início"><img src="img/neap-sem-texto-fundo-escuro.svg" alt="NEAP" width="470" height="262"></a>
+ <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav" aria-label="Seções do site">
+  <a href="#grupo">O grupo</a><a href="#linhas">Linhas de estudo</a><a href="#equipe">Equipe</a><a href="#publicacoes">Publicações</a><a href="#contato">Contato</a>
+  <a class="lab" href="#laboratorio">Laboratório online</a>
+ </nav>
+</header>
+
+<main id="site">
+<section id="inicio">
+ <div class="txt">
+  <h1>Núcleo de Estudos em Ambiência e Pecuária de Precisão</h1>
+  <p>Estudamos como a construção, o clima e o manejo mudam o conforto dos animais de produção.</p>
+  <p class="bt"><a class="b cheio" href="#laboratorio">Abrir o laboratório</a><a class="b" href="#grupo">Conhecer o grupo</a></p>
+ </div>
+ <img class="faz" src="img/fazenda.webp" srcset="img/fazenda-p.webp 1000w, img/fazenda.webp 2200w" sizes="(max-width:900px) 120vw, 72vw" width="2200" height="1224" alt="Maquete de uma fazenda em 3D com um galpão de vacas leiteiras, um curral coberto, um aprisco suspenso e um aviário">
+</section>
+
+<section id="grupo" class="faixa">
+ <h2>O grupo</h2>
+ <div class="corpo">
+  <p class="grande">O NEAP reúne estudantes e professores interessados em instalações rurais, ambiência e tecnologia para a pecuária, na Universidade Federal de Goiás (UFG).</p>
+  <p>Ambiência é o conjunto de condições em volta do animal: temperatura, umidade, vento, radiação, espaço. A pecuária de precisão mede essas condições e a resposta dos animais para apoiar as decisões de quem cria.</p>
+  <p class="falta">Texto provisório. Falta a sua versão da apresentação do grupo.</p>
+ </div>
+</section>
+
+<section id="simulador">
+ <div class="cab">
+  <h2>Laboratório Online de Construções Rurais e Ambiência</h2>
+  <p>Projete o galpão, mova o sol e veja o que o animal sente. São nove espécies, cada uma na sua instalação, com o clima da cidade e da data que você escolher.</p>
+ </div>
+ <figure><img id="maq" src="img/maquetes/leite.webp" width="1200" height="900" alt=""><figcaption><b id="maq-n"></b><span id="maq-i"></span><a class="b cheio" id="maq-a" href="#laboratorio">Abrir no laboratório</a></figcaption></figure>
+ <div id="esp" role="group" aria-label="Escolher a espécie"></div>
+ <p class="obs">Versão de teste, ainda sem validação com medições de campo.</p>
+</section>
+
+<section id="linhas" class="faixa">
+ <h2>Linhas de estudo</h2>
+ <div class="corpo">
+  <dl>
+   <dt>Ambiência e conforto térmico</dt><dd>Temperatura, umidade, vento e radiação dentro das instalações, e o efeito deles no animal.</dd>
+   <dt>Construções rurais</dt><dd>Orientação, pé-direito, telha, beiral, lanternim e ventilação: o que cada escolha de projeto muda no galpão.</dd>
+   <dt>Pecuária de precisão</dt><dd>Sensores e dados para acompanhar o ambiente e os animais ao longo do dia.</dd>
+  </dl>
+  <p class="falta">Sugestão, tirada do nome do grupo e do laboratório. Faltam as linhas definidas por você.</p>
+ </div>
+</section>
+
+<section id="equipe" class="faixa">
+ <h2>Equipe</h2>
+ <div class="corpo">
+  <p class="nome">Prof. Dr. Brendo Júnior Pereira Farias</p>
+  <p>Autor do Laboratório Online de Construções Rurais e Ambiência.</p>
+  <p class="falta">Faltam a sua foto, o link do Lattes e os integrantes, com nome, curso e função.</p>
+ </div>
+</section>
+
+<section id="publicacoes" class="faixa">
+ <h2>Publicações e notícias</h2>
+ <div class="corpo">
+  <p class="falta">Faltam os trabalhos que você quer mostrar. Enquanto não houver lista, esta seção pode ficar fora do site.</p>
+ </div>
+</section>
+
+<section id="contato" class="faixa">
+ <h2>Contato</h2>
+ <div class="corpo">
+  <p class="falta">Faltam o e-mail do grupo, o Instagram e como o estudante faz para participar.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="marcas"><img src="img/neap-completa-fundo-claro.svg" alt="NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão" width="470" height="355"><img class="ufg" src="img/ufg.png" alt="UFG, Universidade Federal de Goiás"></div>
+ <p>NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão<br>Universidade Federal de Goiás (UFG)</p>
+</footer>
+</main>
+
+<main id="lab" hidden><iframe id="quadro" title="Laboratório Online de Construções Rurais e Ambiência"></iframe></main>
+<script src="site.js"></script>
+</body>
+</html>
