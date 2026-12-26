@@ -3,8 +3,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--barra) + 8px);scroll-behavior:smooth}
 body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 "Fira Sans","Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,p,dl,dd,figure{margin:0}
-h1,h2{line-height:1.08;font-weight:700;text-wrap:balance}
+h1,h2,h3,p,ol,figure{margin:0}
+h1,h2,h3{line-height:1.08;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(33px,3.9vw,56px)}
 h2{font-size:clamp(27px,2.7vw,38px)}
 img{display:block;max-width:100%;height:auto}
@@ -32,15 +32,17 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text
 .faz{width:103%;max-width:none;margin-left:-5%}
 
 .faixa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 40px;padding:clamp(40px,5vw,76px) 0;margin-inline:var(--lado);border-top:1px solid var(--linha)}
-#grupo,#linhas{border-top:0}
+#grupo,#frentes{border-top:0}
 .corpo{display:grid;gap:18px;justify-items:start}
 .corpo>p{max-width:66ch;color:var(--suave)}
 .corpo>.grande,.corpo>.nome{color:var(--texto);font-size:clamp(21px,1.9vw,27px);line-height:1.35;max-width:46ch}
 .nome{font-weight:600}.nome+p{margin-top:-14px}
-dl{width:100%}
-dt{font-weight:600;font-size:22px;line-height:1.25}
-dd{color:var(--suave);max-width:60ch;margin:4px 0 26px}
-dd:last-child{margin-bottom:0}
+#frentes ol{gap:0;padding:0;list-style:none}
+#frentes li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:6px 32px;width:100%;padding:22px 0;border-top:1px solid var(--linha)}
+#frentes li:first-child{padding-top:4px;border-top:0}
+#frentes b{color:var(--folha);font-size:22px;line-height:1.25;font-weight:600}
+h3{font-size:22px;line-height:1.25!important;font-weight:600}
+#frentes p{margin-top:6px;max-width:60ch;color:var(--suave)}
 /* só na prévia: o que depende do professor */
 .corpo>.falta{padding:10px 14px;border:1.5px dashed #ffc421;border-radius:6px;color:#ffe08a;font-size:16px}
 
@@ -75,6 +77,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;padding:36px
  #inicio .txt{padding-right:16px}
  .faz{width:116vw;margin:20px 0 0 -10vw}
  .faixa,#simulador,.cab{grid-template-columns:minmax(0,1fr)}
+ #frentes li{grid-template-columns:minmax(0,1fr)}
  .cab{gap:12px}
  #esp{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;margin-top:14px}#esp button{font-size:16px;padding:0 8px}
 }
