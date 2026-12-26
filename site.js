@@ -34,16 +34,25 @@ function rota(){
 }
 addEventListener('hashchange',rota);rota();
 
-// Abertura com movimento: um vídeo curto por cima da imagem parada. Não carrega para quem pede menos movimento
-// ou economia de dados, e para quando sai da tela.
+// Capa: a cada visita ou recarga, o próximo clima da lista. É uma imagem parada com um vídeo curto por cima.
+// O vídeo não carrega para quem pede menos movimento ou economia de dados, e para quando sai da tela.
 {
- const v=$('anima'),b=$('pausa');let parado=false,visivel=false;
- const vai=()=>{if(visivel&&!parado)v.play().catch(()=>{});else v.pause()};
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){
-  const p=innerWidth<=900?'-p':'';
-  for(const[t,m]of[['webm','video/webm'],['mp4','video/mp4']]){const o=document.createElement('source');o.src=`img/fazenda${p}.${t}`;o.type=m;v.append(o)}
-  v.addEventListener('playing',()=>{v.classList.add('toca');b.hidden=false},{once:true});
-  b.onclick=()=>{parado=!parado;b.textContent=parado?'Animar':'Pausar';vai()};
-  const olha=new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;vai()});olha.observe(v);
+ const CLIMAS=[['sol','Sol forte'],['chuva','Chuva'],['nevoa','Nevoeiro'],['vento','Vento']];
+ const v=$('anima'),img=$('capa'),b=$('pausa'),anda=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData;
+ const tipo=v.canPlayType('video/mp4; codecs="avc1.640028"')?'mp4':'webm';
+ let i=Math.floor(Math.random()*CLIMAS.length),parado=false,visivel=false;
+ try{const a=parseInt(localStorage.getItem('neap-clima'));if(a>=0)i=(a+1)%CLIMAS.length}catch(e){}
+ const vai=()=>{if(!anda)return;if(visivel&&!parado)v.play().catch(()=>{});else v.pause()};
+ function clima(){
+  const[k,n]=CLIMAS[i];try{localStorage.setItem('neap-clima',i)}catch(e){}
+  v.classList.remove('toca');
+  img.sizes='(max-width:900px) 116vw, 63vw';img.srcset=`img/capa/${k}-p.webp 1000w, img/capa/${k}.webp 1800w`;img.src=`img/capa/${k}.webp`;
+  img.alt=`Maquete de uma fazenda em 3D, com galpão de vacas leiteiras, curral, aprisco e aviário. Clima: ${n.toLowerCase()}.`;$('clima').textContent=n;
+  if(anda){v.src=`img/capa/${k}${innerWidth<=900?'-p':''}.${tipo}`;vai()}
  }
+ v.addEventListener('playing',()=>{v.classList.add('toca');b.hidden=false});
+ b.onclick=()=>{parado=!parado;b.textContent=parado?'Animar':'Pausar';vai()};
+ $('outro').onclick=()=>{i=(i+1)%CLIMAS.length;clima()};
+ clima();
+ const olha=new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;vai()});olha.observe(v);
 }
