@@ -33,3 +33,17 @@ function rota(){
  else if(vinha){const s=h&&$(h);s?s.scrollIntoView({behavior:'instant'}):scrollTo({top:altura,behavior:'instant'})}
 }
 addEventListener('hashchange',rota);rota();
+
+// Abertura com movimento: um vídeo curto por cima da imagem parada. Não carrega para quem pede menos movimento
+// ou economia de dados, e para quando sai da tela.
+{
+ const v=$('anima'),b=$('pausa');let parado=false,visivel=false;
+ const vai=()=>{if(visivel&&!parado)v.play().catch(()=>{});else v.pause()};
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){
+  const p=innerWidth<=900?'-p':'';
+  for(const[t,m]of[['webm','video/webm'],['mp4','video/mp4']]){const o=document.createElement('source');o.src=`img/fazenda${p}.${t}`;o.type=m;v.append(o)}
+  v.addEventListener('playing',()=>{v.classList.add('toca');b.hidden=false},{once:true});
+  b.onclick=()=>{parado=!parado;b.textContent=parado?'Animar':'Pausar';vai()};
+  const olha=new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;vai()});olha.observe(v);
+ }
+}
