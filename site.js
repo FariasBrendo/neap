@@ -34,14 +34,14 @@ function rota(){
 }
 addEventListener('hashchange',rota);rota();
 
-// Capa: a cada visita ou recarga, o próximo clima da lista. É uma imagem parada com um vídeo curto por cima.
+// Capa: a cada visita ou recarga, um clima sorteado, sem repetir o anterior. É uma imagem parada com um vídeo curto por cima.
 // O vídeo não carrega para quem pede menos movimento ou economia de dados, e para quando sai da tela.
 {
  const CLIMAS=[['sol','Sol forte'],['chuva','Chuva'],['nevoa','Nevoeiro'],['vento','Vento']];
  const v=$('anima'),img=$('capa'),b=$('pausa'),anda=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData;
  const tipo=v.canPlayType('video/mp4; codecs="avc1.640028"')?'mp4':'webm';
  let i=Math.floor(Math.random()*CLIMAS.length),parado=false,visivel=false;
- try{const a=parseInt(localStorage.getItem('neap-clima'));if(a>=0)i=(a+1)%CLIMAS.length}catch(e){}
+ try{const a=parseInt(localStorage.getItem('neap-clima'));if(a>=0)i=(a+1+Math.floor(Math.random()*(CLIMAS.length-1)))%CLIMAS.length}catch(e){}
  const vai=()=>{if(!anda)return;if(visivel&&!parado)v.play().catch(()=>{});else v.pause()};
  function clima(){
   const[k,n]=CLIMAS[i];try{localStorage.setItem('neap-clima',i)}catch(e){}
@@ -52,7 +52,6 @@ addEventListener('hashchange',rota);rota();
  }
  v.addEventListener('playing',()=>{v.classList.add('toca');b.hidden=false});
  b.onclick=()=>{parado=!parado;b.textContent=parado?'Animar':'Pausar';vai()};
- $('outro').onclick=()=>{i=(i+1)%CLIMAS.length;clima()};
  clima();
  const olha=new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;vai()});olha.observe(v);
 }
