@@ -1,6 +1,6 @@
 # Site do NEAP
 
-Site do NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão, Universidade Federal de Goiás (UFG).
+Site do NEAP - Núcleo de Estudos em Ambiência e Pecuária de Precisão, grupo em formação voltado à Universidade Federal de Goiás (UFG).
 
 Página: https://fariasbrendo.github.io/neap/
 
