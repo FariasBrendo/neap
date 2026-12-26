@@ -43,8 +43,6 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text
 #frentes b{color:var(--folha);font-size:22px;line-height:1.25;font-weight:600}
 h3{font-size:22px;line-height:1.25!important;font-weight:600}
 #frentes p{margin-top:6px;max-width:60ch;color:var(--suave)}
-/* só na prévia: o que depende do professor */
-.corpo>.falta{padding:10px 14px;border:1.5px dashed #ffc421;border-radius:6px;color:#ffe08a;font-size:16px}
 
 #simulador{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px 48px;align-items:center;padding:clamp(36px,5vw,72px) var(--lado);background:var(--topo)}
 .cab{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
