@@ -34,10 +34,6 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text
 /* o vídeo fica sobre a imagem parada; as bordas esmaecem para o fundo não mudar de cor */
 #anima{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:1800/1001;opacity:0;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 2.5%,#000 97.5%,#0000),linear-gradient(#0000,#000 2.5%,#000 97.5%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 2.5%,#000 97.5%,#0000),linear-gradient(#0000,#000 2.5%,#000 97.5%,#0000);mask-composite:intersect}
 #anima.toca{opacity:1}
-#tempo{position:absolute;left:5%;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:15px}
-#tempo b{flex:1 0 100%;font-size:17px;font-weight:600}
-#tempo button{min-height:44px;padding:0 14px;border-color:var(--linha);background:var(--fundo);color:var(--suave);font-size:15px}
-#tempo button:hover{border-color:var(--texto);color:var(--texto)}
 
 .faixa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 40px;padding:clamp(40px,5vw,76px) 0;margin-inline:var(--lado);border-top:1px solid var(--linha)}
 #grupo,#frentes{border-top:0}
@@ -82,8 +78,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;padding:36px
  #inicio{grid-template-columns:minmax(0,1fr);padding-bottom:20px}
  #inicio .txt{padding-right:16px}
  .faz{width:116vw;margin:20px 0 0 -10vw}
- #tempo{position:static;margin:4px 0 0 10vw}
- #tempo b{flex:0 0 auto;margin-right:6px}
  .faixa,#simulador,.cab{grid-template-columns:minmax(0,1fr)}
  #frentes li{grid-template-columns:minmax(0,1fr)}
  .cab{gap:12px}
