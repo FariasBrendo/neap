@@ -5,13 +5,13 @@ const $=i=>document.getElementById(i);
 // Espécies do laboratório, com os mesmos códigos de lá
 const ESPECIES=[['leite','Bovinos de leite','Galpão aberto'],['corte','Bovinos de corte','Curral com cobertura'],['frango','Aves de corte','Aviário de pressão negativa'],['postura','Aves de postura','Galpão aberto com gaiolas'],['suino','Suínos','Galpão de terminação'],['ovino','Ovinos','Aprisco de piso batido'],['caprino','Caprinos','Aprisco suspenso'],['equino','Equinos','Cavalariça com baias'],['bufalo','Bubalinos','Galpão aberto com banho']];
 let especie='leite',pedida='';
-$('esp').innerHTML=ESPECIES.map(([k,n])=>`<button type="button" data-e="${k}">${n}</button>`).join('');
+$('esp').innerHTML=ESPECIES.map(([k,n])=>`<button type="button" data-e="${k}"><img src="img/animais/${k}.webp" alt=""><span>${n}</span></button>`).join('');
 function mostra(k){
  const[,n,i]=ESPECIES.find(e=>e[0]==k);especie=k;
  $('maq').src=`img/maquetes/${k}.webp`;$('maq').alt=`${n}: ${i.toLowerCase()}, em 3D`;$('maq-n').textContent=n;$('maq-i').textContent=i;
  for(const b of $('esp').children)b.setAttribute('aria-pressed',b.dataset.e==k);
 }
-$('esp').onclick=e=>{const k=e.target.dataset.e;if(k)mostra(k)};
+$('esp').onclick=e=>{const b=e.target.closest('button');if(b)mostra(b.dataset.e)};
 $('maq-a').onclick=()=>{pedida=especie};
 mostra('leite');
 
